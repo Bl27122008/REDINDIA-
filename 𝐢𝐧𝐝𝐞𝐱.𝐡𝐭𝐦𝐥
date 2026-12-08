@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RED INDIA</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f4f4;
+ color:#222;
+}
+header{
+ background:#b90000;
+ color:white;
+ padding:25px;
+ text-align:center;
+}
+nav{
+ background:#222;
+ padding:15px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:10px;
+}
+section{
+ background:white;
+ margin:20px auto;
+ padding:25px;
+ max-width:600px;
+ border-radius:12px;
+ text-align:center;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #ccc;
+ border-radius:6px;
+}
+button,.btn{
+ background:#c00000;
+ color:white;
+ padding:12px 20px;
+ border:0;
+ border-radius:6px;
+ cursor:pointer;
+ text-decoration:none;
+ margin:5px;
+}
+.product{
+ border:1px solid #ddd;
+ padding:15px;
+ margin:12px 0;
+ border-radius:8px;
+}
+#qrcode{
+ display:flex;
+ justify-content:center;
+ margin:20px;
+}
+.hidden{display:none}
+footer{
+ background:#222;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>RED INDIA</h1>
+<p>Welcome to Our Website</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#login">Login</a>
+<a href="#register">Register</a>
+<a href="#products">Products</a>
+<a href="#payment">Payment</a>
+</nav>
+
+<section id="home">
+<h2>Welcome to RED INDIA</h2>
+<p>Products, Services and Online Payments</p>
+<button onclick="show('login')">Get Started</button>
+</section>
+
+<section id="login">
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPassword" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="show('forgot')">Forgot Password</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="register">
+<h2>Create Account</h2>
+<input id="regName" placeholder="Full Name">
+<input type="email" id="regEmail" placeholder="Email">
+<input type="password" id="regPassword" placeholder="Password">
+<button onclick="register()">Register</button>
+<p id="regMsg"></p>
+</section>
+
+<section id="forgot">
+<h2>Forgot Password</h2>
+<input type="email" placeholder="Enter Registered Email">
+<p>Password reset ke liye Firebase authentication connect karein.</p>
+</section>
+
+<section id="products">
+<h2>Our Products & Services</h2>
+
+<div class="product">
+<h3>Product 1</h3>
+<p>Price: ₹199</p>
+<button onclick="buy('Product 1',199)">Buy Now</button>
+</div>
+
+<div class="product">
+<h3>Product 2</h3>
+<p>Price: ₹499</p>
+<button onclick="buy('Product 2',499)">Buy Now</button>
+</div>
+
+<div class="product">
+<h3>Digital Service</h3>
+<p>Price: ₹99</p>
+<button onclick="buy('Digital Service',99)">Buy Now</button>
+</div>
+</section>
+
+<section id="payment">
+<h2>UPI PAYMENT</h2>
+<h3 id="item">Select a Product</h3>
+<h2 id="amount">₹0</h2>
+
+<div id="qrcode"></div>
+
+<a id="upiLink" class="btn">Pay Using UPI</a>
+
+<hr>
+<h3>Payment Reference</h3>
+<input id="reference" placeholder="Enter Transaction Reference">
+<button onclick="submitPayment()">Submit</button>
+
+<p id="payMsg"></p>
+<p>Payment confirmation requires separate verification.</p>
+</section>
+
+<footer>
+<p>© 2026 RED INDIA</p>
+<p>All Rights Reserved</p>
+</footer>
+
+<script>
+let selectedItem="";
+let selectedAmount=0;
+
+// Demo account only: not secure authentication
+function register(){
+ document.getElementById("regMsg").innerText=
+ "For real account registration, connect Firebase Authentication.";
+}
+
+function login(){
+ document.getElementById("loginMsg").innerText=
+ "For real login, connect Firebase Authentication.";
+}
+
+function show(id){
+ document.getElementById(id).scrollIntoView({
+ behavior:"smooth"
+ });
+}
+
+function buy(name,price){
+ selectedItem=name;
+ selectedAmount=price;
+
+ document.getElementById("item").innerText=name;
+ document.getElementById("amount").innerText="₹"+price;
+
+ const upiId="YOUR-UPI-ID@BANK";
+ const link="upi://pay?pa="+encodeURIComponent(upiId)+
+ "&pn=RED%20INDIA&am="+price+"&cu=INR";
+
+ document.getElementById("upiLink").href=link;
+ document.getElementById("qrcode").innerText=
+ "Add your verified UPI ID and connect a QR generator to display QR.";
+
+ show("payment");
+}
+
+function submitPayment(){
+ const ref=document.getElementById("reference").value.trim();
+
+ if(!ref){
+  document.getElementById("payMsg").innerText=
+  "Please enter payment reference.";
+  return;
+ }
+
+ document.getElementById("payMsg").innerText=
+ "Reference received in this demo. Payment is NOT confirmed. Please contact the merchant for verification.";
+}
+</script>
+
+</body>
+</html>
